@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro de Filmes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="form-page">
+      <section class="form-shell">
+        <div class="form-shell__intro">
+          <a class="back-link" href="index.html">← Voltar para a listagem</a>
+          <p class="eyebrow">Cadastro</p>
+          <h1 id="form-title">Novo filme</h1>
+          <p id="form-description" class="hero__text">
+            Preencha os dados abaixo para cadastrar um novo filme no JSON Server.
+          </p>
+        </div>
+
+        <form id="filme-form" class="film-form" novalidate>
+          <div class="form-grid">
+            <label>
+              Titulo *
+              <input id="titulo" name="titulo" type="text" required maxlength="120" />
+            </label>
+            <label>
+              Diretor *
+              <input id="diretor" name="diretor" type="text" required maxlength="80" />
+            </label>
+            <label>
+              Ano *
+              <input id="ano" name="ano" type="number" min="1888" max="2100" required />
+            </label>
+            <label>
+              Genero *
+              <input id="genero" name="genero" type="text" required maxlength="40" />
+            </label>
+            <label>
+              Nota
+              <input id="nota" name="nota" type="number" min="0" max="10" step="0.1" />
+            </label>
+            <label>
+              Poster (URL)
+              <input id="poster" name="poster" type="url" placeholder="https://..." />
+            </label>
+          </div>
+
+          <label class="textarea-label">
+            Sinopse
+            <textarea id="sinopse" name="sinopse" rows="5" maxlength="500"></textarea>
+          </label>
+
+          <p id="mensagem-form" class="status" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button class="button button--primary" id="salvar" type="submit">Salvar filme</button>
+            <button class="button button--ghost" id="limpar" type="reset">Limpar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="js/form.js"></script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Filmes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero hero--single">
+      <div class="hero__content">
+        <p class="eyebrow">Lista 16</p>
+        <h1>CRUD de filmes com JSON Server</h1>
+        <p class="hero__text">
+          Gerencie um catálogo com listagem, cadastro, edição e exclusão
+          consumindo uma API RESTful local.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="cadastro_filmes.html">Cadastrar filme</a>
+          <button class="button button--ghost" id="recarregar" type="button">
+            Atualizar lista
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="toolbar">
+        <div>
+          <h2>Filmes cadastrados</h2>
+          <p id="status" class="status" aria-live="polite">Carregando dados...</p>
+        </div>
+        <div class="badge" id="contador">0 filmes</div>
+      </section>
+
+      <section id="lista-filmes" class="film-grid" aria-live="polite"></section>
+      <section id="estado-vazio" class="empty-state hidden">
+        <h3>Nenhum filme cadastrado</h3>
+        <p>Use o formulario de cadastro para inserir o primeiro registro.</p>
+        <a class="button button--primary" href="cadastro_filmes.html">Ir para cadastro</a>
+      </section>
+    </main>
+
+    <template id="filme-template">
+      <article class="film-card">
+        <img class="film-card__poster" alt="" />
+        <div class="film-card__body">
+          <div class="film-card__header">
+            <div>
+              <p class="film-card__genre"></p>
+              <h3 class="film-card__title"></h3>
+            </div>
+            <span class="film-card__score"></span>
+          </div>
+          <dl class="film-card__meta">
+            <div>
+              <dt>Diretor</dt>
+              <dd data-field="diretor"></dd>
+            </div>
+            <div>
+              <dt>Ano</dt>
+              <dd data-field="ano"></dd>
+            </div>
+          </dl>
+          <p class="film-card__synopsis"></p>
+          <div class="film-card__actions">
+            <a class="button button--small button--primary" data-action="editar" href="#">
+              Editar
+            </a>
+            <button class="button button--small button--danger" data-action="excluir" type="button">
+              Excluir
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="js/index.js"></script>
+  </body>
+</html>
