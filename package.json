@@ -1,0 +1,13 @@
+{
+  "name": "lista16-crud-filmes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CRUD de filmes com JSON Server para a atividade Lista 16.",
+  "scripts": {
+    "server": "json-server --watch db.json --port 3000 --static .",
+    "start": "npm run server"
+  },
+  "dependencies": {
+    "json-server": "^1.0.0-beta.3"
+  }
+}
